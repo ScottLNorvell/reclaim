@@ -1,0 +1,198 @@
+:root {
+  --bg-color: #fdf6f0;
+  --accent-color: #e4a5a5;
+  --text-color: #3d3d3d;
+  --card-bg: #ffffff;
+  --border-radius: 16px;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: env(safe-area-inset-top) 20px env(safe-area-inset-bottom) 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+header {
+  text-align: center;
+  width: 100%;
+  max-width: 800px;
+  margin-bottom: 20px;
+  margin-top: 20px;
+}
+
+h1 {
+  color: var(--accent-color);
+  margin-bottom: 5px;
+  font-size: 2.2rem;
+}
+
+.top-nav {
+  background: white;
+  padding: 12px 20px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 800px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+  position: sticky;
+  top: 10px;
+  z-index: 100;
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-grow: 1;
+  justify-content: flex-end;
+}
+
+select {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #eee;
+  font-size: 0.9rem;
+  background: #fafafa;
+  color: #555;
+  cursor: pointer;
+  outline: none;
+  max-width: 180px;
+}
+
+.progress-container {
+  width: 100%;
+  max-width: 800px;
+  margin-bottom: 20px;
+}
+
+.progress-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #888;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 8px;
+  background: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent-color);
+  transition: width 0.6s ease;
+}
+
+main {
+  width: 100%;
+  max-width: 800px;
+  padding-bottom: 40px;
+}
+
+.card {
+  background: var(--card-bg);
+  padding: 30px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+  margin-bottom: 20px;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.quote-box {
+  font-style: italic;
+  background: #fffcf9;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  border-left: 4px solid var(--accent-color);
+  line-height: 1.6;
+  color: #555;
+  font-size: 1rem;
+}
+
+.prompt-container { margin-bottom: 30px; }
+.prompt-label { display: block; font-weight: 600; margin-bottom: 12px; font-size: 1.05rem; color: #444; }
+
+textarea {
+  width: 100%;
+  min-height: 160px;
+  padding: 15px;
+  border: 2px solid #f0f0f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  resize: vertical;
+  font-family: inherit;
+  box-sizing: border-box;
+  background: #fafafa;
+  transition: all 0.3s;
+  -webkit-appearance: none;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  background: #fff;
+}
+
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  gap: 10px;
+}
+
+button.btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.btn-primary { background: var(--accent-color); color: white; }
+.btn-secondary { background: #fff; border: 1px solid #eee; color: #666; }
+.btn:active { transform: scale(0.98); opacity: 0.9; }
+.btn:disabled { background: #f5f5f5; color: #ccc; cursor: not-allowed; }
+
+.intro-text p { margin-bottom: 15px; font-size: 1.05rem; line-height: 1.7; }
+.reminder-list { background: #fffcf9; padding: 20px; border-radius: 12px; list-style: none; margin: 0; }
+.reminder-list li { margin-bottom: 12px; font-weight: 500; display: flex; align-items: flex-start; font-size: 0.95rem; }
+.reminder-list li::before { content: '•'; color: var(--accent-color); font-weight: bold; margin-right: 12px; }
+
+.save-indicator {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #bbb;
+  margin-top: 15px;
+}
+
+.reminders-footer {
+  margin-top: 40px;
+  border-top: 1px solid #eee;
+  padding-top: 30px;
+}
